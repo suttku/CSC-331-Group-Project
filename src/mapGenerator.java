@@ -134,7 +134,7 @@ public class mapGenerator {
         Room startRoom = createRoom(map[pRow][pCol]);
         System.out.println("\n--- " + startRoom.getName() + " ---");
         System.out.println(startRoom.getDescription());
-        startRoom.interact(Player player);
+        startRoom.interact(player);
         
         while (pRow < mapLength - 1) {
             int nextRow = pRow + 1;
@@ -200,7 +200,7 @@ public class mapGenerator {
                 Room currentRoom = createRoom(map[pRow][pCol]);
                 System.out.println("\n--- " + currentRoom.getName() + " ---");
                 System.out.println(currentRoom.getDescription());
-                currentRoom.interact();
+                currentRoom.interact(player);
             } else {
                 System.out.println("Invalid choice or path not available. Try typing 'left', 'straight', or 'right'.");
             }

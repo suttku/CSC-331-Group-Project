@@ -12,7 +12,7 @@ public class Room {
     public String getDescription() {
         return description;
     }
-    public void interact() {
+    public void interact(Player player) {
         System.out.println("Nothing happens in this room");
     }
 }
@@ -26,7 +26,7 @@ class Gold extends Room {
     int goldAmount = 5;
 
     @Override
-    public void interact() {
+    public void interact(Player player) {
         System.out.println("[Stub] adding gold to player...");
     }
 
@@ -43,7 +43,7 @@ class Chest extends Room {
     }
 
     @Override
-    public void interact() {
+    public void interact(Player player) {
         System.out.println("[Stub] Opening chest... giving item...");
     }
 }
@@ -55,7 +55,7 @@ class Shop extends Room {
     public Shop() {super(name, description); }
 
     @Override
-    public void interact() {
+    public void interact(Player player) {
         System.out.println("");
     }
 }
@@ -68,7 +68,7 @@ class Gamble extends Room {
     public Gamble() {super(name, description); }
 
     @Override
-    public void interact() {
+    public void interact(Player player) {
         System.out.println("");
     }
 }
@@ -77,5 +77,5 @@ class BossRoom extends Room {
     static String description = "You finally reach the end, you walk around the room to search for" +
             "the exit, yet you find a monster the is standing between you and your only way out. " +
             "Now is the time to fight.";
-    public BossRoom() {super(name, description); }
+    public BossRoom(Player player) {super(name, description); }
 }
