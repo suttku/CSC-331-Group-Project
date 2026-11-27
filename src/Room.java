@@ -72,10 +72,10 @@ class Gamble extends Room {
         System.out.println("");
     }
 }
-class Boss extends Room {
+class BossRoom extends Room {
     static String name = "Smaug";
     static String description = "You finally reach the end, you walk around the room to search for" +
             "the exit, yet you find a monster the is standing between you and your only way out. " +
             "Now is the time to fight.";
-    public Boss() {super(name, description); }
+    public BossRoom() {super(name, description); }
 }

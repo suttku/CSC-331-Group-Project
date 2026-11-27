@@ -99,11 +99,11 @@ public class mapGenerator {
 
     }
 
-    public void mapFinal() {
+    public void mapFinal(Player player) {
         mapInitializer();
         populator();
         displayMap();
-        mapProgression();
+        mapProgression(player);
     }
 
     private Room createRoom(String cellValue) {
@@ -123,7 +123,7 @@ public class mapGenerator {
         }
     }
 
-    public void mapProgression() {
+    public void mapProgression(Player player) {
         Scanner input = new Scanner(System.in);
 
         int pRow = 0;
@@ -134,7 +134,7 @@ public class mapGenerator {
         Room startRoom = createRoom(map[pRow][pCol]);
         System.out.println("\n--- " + startRoom.getName() + " ---");
         System.out.println(startRoom.getDescription());
-        startRoom.interact();
+        startRoom.interact(Player player);
         
         while (pRow < mapLength - 1) {
             int nextRow = pRow + 1;
