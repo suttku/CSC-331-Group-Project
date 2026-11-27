@@ -35,12 +35,14 @@ public class InvObjects {
 // Potions! handles their usage and creation
 class Potions extends InvObjects {
 
+    //defaults and declarations
+    private final String HEALTH_ID = "health";
+    private final String SHIELD_ID = "shield";
     private final int HEALING_AMOUNT = 20;
     private final float DAMAGE_REDUCTION = 2;
     private final int DURATION = 3;
-    private final String HEALTH_ID = "health";
-    private final String SHIELD_ID = "shield";
 
+    private int shieldTurnsRemaining = 0;
     private boolean potionIsActive = false;
 
 
@@ -74,28 +76,13 @@ class Potions extends InvObjects {
         //If Shield potion is used, start the turn duration timer and divide incoming damage by DAMAGE_REDUCTION.
         } else if (id.equals(SHIELD_ID)) {
 
-
-            int currPlayerTurn = player.getTurn();
-
-           // FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH FINISH
-
-
-            // find how to increment this timer
-            while (currPlayerTurn < currPlayerTurn + DURATION){
-
-                potionIsActive = true;
-            }
-
-            //after the duration, reset potion to inactive
-            potionIsActive = false;
-
+            player.shieldActivate(DURATION, DAMAGE_REDUCTION);
 
         }
 
 
     }
 
-    public boolean isPotionActive() {return potionIsActive;}
 
     @Override
     public String toString() {return "Potion: " + this.name;}

@@ -67,9 +67,13 @@ public class CombatManager {
          BE AWARE!!! there's a boss weapon with id "wait" that deals 0 damage.
          Please print out a different message for that weapon, thanks! */
         Weapons bossWeapon = this.boss.getCurrentWeapon();
-        int damage = this.boss.attack();
+        float damage = this.boss.attack();
 
-        return damage;
+        //multiply the damage by any possible reduction the player might have
+        damage *= player.getDamageReduction();
+
+        //since damage is going to be all integers, round down the damage taken.
+        return (int) Math.floor(damage);
     }
 
     // flag that controls whether combat is done or still ongoing.

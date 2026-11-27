@@ -16,6 +16,9 @@ public class Player {
     private int health = DEFAULT_HEALTH_MAX;
 
     private int turn = 0;
+    private boolean shieldActive = false;
+    private int shieldTurnsRemaining = 0;
+    private float damageReduction = 1;
     private List<InvObjects> inventory = new ArrayList<>();
     private int gold = 0;
 
@@ -79,6 +82,28 @@ public class Player {
         }
     }//end use
 
+    public float shieldActivate(int duration, float reduction){
+
+        //set the shield to 3 turns remaining and the reduction to half
+        this.shieldTurnsRemaining = duration;
+
+        //if there are still more turns left in on the shield, reduce damage
+        // (shield timer ticks down when player advances turn)
+        if (this.shieldTurnsRemaining > 0) {
+            this.damageReduction = reduction;
+            this.shieldActive = true;
+        }
+        //if shield turns remaining is 0 or negative, revert the damage reduction
+        else {
+            this.damageReduction = 1;
+            this.shieldActive = false;
+        }
+
+        return this.damageReduction;
+    }
+
+
+
     // Attack with currently equipped weapon
     public int attack() {
         int damage = 0;
@@ -98,11 +123,31 @@ public class Player {
     }
 
 
+
     //during combat, used to advance turn count
-    public void turnAdvance(){this.turn++;}
+    public void turnAdvance(){
+        this.turn++;
+
+        //tick down shield timer
+        if (this.shieldTurnsRemaining > 0) {
+            this.shieldTurnsRemaining--;
+
+            //just double make sure that the damage reduction goes back to normal
+            if (this.shieldTurnsRemaining == 0){
+                this.damageReduction = 1;
+                this.shieldActive = false;
+            }
+        }
+    }
     //at the start/end of combat, used to reset turn count
     public void turnReset(){this.turn = 0;}
     public int getTurn(){return this.turn;}
+
+    //get if the shield potion is active or not (will be checked in CombatManager when Boss attacks)
+    public boolean isShieldActive() {return this.shieldActive;}
+
+    //get the damage reduction (for when the shield is active vs not)
+    public float getDamageReduction() {return this.damageReduction;}
 
     // getter for Name and ID
     public String getId(){return this.id;}
