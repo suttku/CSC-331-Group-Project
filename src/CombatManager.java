@@ -131,6 +131,12 @@ public class CombatManager {
         player.turnAdvance();
         boss.turnAdvance();
     }
+    //resets both the player's turn and the boss
+    public void turnReset(){
+        //player's turn reset also resets the shield reduction to 1 (none)
+        player.turnReset();
+        boss.turnReset();
+    }
 
     // flag that controls whether combat is done or still ongoing.
     public boolean isBattleOver(){
