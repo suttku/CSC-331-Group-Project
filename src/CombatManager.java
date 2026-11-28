@@ -59,8 +59,10 @@ public class CombatManager {
         return damage;
     }
 
-    // Method to be called a GUI button to make the player use a health potion
-    public void playerUseHealthPotion(){
+    // Method to be called by a GUI button to
+    //  make the player use a health potion. returns if this action would consume the player's turn or not.
+    public boolean playerUseHealthPotion(){
+        boolean usedTurn = false;
 
         // if true, potion was used. False, nothing happened.
         if (player.useItemById(HEALTH_POTION_ID)) {
@@ -71,16 +73,19 @@ public class CombatManager {
             // SWING!! maybe put some text on the screen or something?
             System.out.println("You drank a Health Potion! Health is now " +
                     player.getHealth() + "/" + player.getHealthMax());
+            usedTurn = true;
         }
         else {
             System.out.println("You have no healing potions");
         }
 
-
+        return usedTurn;
     }
 
-    // Method to be called a GUI button to make the player use a shield potion
-    public void playerUseShieldPotion(){
+    // Method to be called by a GUI button to
+    //  make the player use a shield potion. returns if this action would consume the player's turn or not.
+    public boolean playerUseShieldPotion(){
+        boolean usedTurn = false;
 
         // if true, potion was used. False, nothing happened.
         if (player.useItemById(SHIELD_POTION_ID)) {
@@ -90,12 +95,13 @@ public class CombatManager {
 
             // SWING!! maybe put some text on the screen or something?
             System.out.println("You drank a Shield Potion! 3 turns of halved damage!");
+            usedTurn = true;
         }
         else {
             System.out.println("You have no shield potions");
         }
 
-
+        return usedTurn;
     }
 
     //CombatManager version of boss attacking. This all handles creating the boss's attack pattern,
@@ -107,6 +113,7 @@ public class CombatManager {
          (this.boss.getName + " used " + bossWeapon.getName() + "and dealt " + damage + " damage!")
          BE AWARE!!! there's a boss weapon with id "wait" that deals 0 damage.
          Please print out a different message for that weapon, thanks! */
+        // this
         Weapons bossWeapon = this.boss.getCurrentWeapon();
         float damage = this.boss.attack();
 
