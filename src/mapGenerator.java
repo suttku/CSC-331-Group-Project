@@ -207,6 +207,6 @@ public class mapGenerator {
         }
 
         System.out.println("\nYou have reached the end of the map! Ready for your boss logic here.");
-        input.close();
+
     }
 }
