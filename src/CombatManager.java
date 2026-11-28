@@ -125,6 +125,13 @@ public class CombatManager {
         return (int) Math.floor(damage);
     }
 
+    // advances both the player's turn and the boss
+    public void turnAdvance(){
+        //player's turn advance also ticks down the shield potion timer
+        player.turnAdvance();
+        boss.turnAdvance();
+    }
+
     // flag that controls whether combat is done or still ongoing.
     public boolean isBattleOver(){
         boolean gameDone = false;
