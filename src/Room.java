@@ -28,6 +28,8 @@ class Gold extends Room {
     @Override
     public void interact(Player player) {
         System.out.println("[Stub] adding gold to player...");
+        player.addGold(goldAmount);
+        System.out.println("You collected " + goldAmount + " gold. Total gold: " + player.getGold());
     }
 
 }
@@ -45,6 +47,9 @@ class Chest extends Room {
     @Override
     public void interact(Player player) {
         System.out.println("[Stub] Opening chest... giving item...");
+        InvObjects reward = InvObjects.getWeapon(0);
+        System.out.println("You opened the chest and obtained: " + reward.getName());
+
     }
 }
 
