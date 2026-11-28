@@ -106,8 +106,7 @@ class Weapons extends InvObjects {
 
 
     // create the weapon by passing in each of it's attributes
-    // I changed the weapon list from being made in main to being here, so I had to add a throws Exception here
-    public Weapons(String id, String name, int damageMin, int damageMax, double accuracy, double critChance) throws Exception {
+    public Weapons(String id, String name, int damageMin, int damageMax, double accuracy, double critChance) {
 
         //the "this." means the attribute for this specific instance (or individual weapon)
         //the non "this." versions are the inputs passed into the method
