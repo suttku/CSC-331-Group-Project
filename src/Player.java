@@ -117,7 +117,7 @@ public class Player {
     }
 
 
-    public float shieldActivate(int duration, float reduction){
+    public void shieldActivate(int duration, float reduction){
 
         //set the shield to 3 turns remaining and the reduction to half
         this.shieldTurnsRemaining = duration;
@@ -133,8 +133,6 @@ public class Player {
             this.damageReduction = 1;
             this.shieldActive = false;
         }
-
-        return this.damageReduction;
     }
 
 
