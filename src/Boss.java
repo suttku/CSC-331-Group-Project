@@ -46,7 +46,7 @@ public class Boss {
 
 
     // 4-arg constructor. Requires id, name, max health, and current health.
-    public Boss(String id, String name, int healthMax, int health) throws Exception {
+    public Boss(String id, String name, int healthMax, int health){
 
         this.id = id;
         this.name = name;
