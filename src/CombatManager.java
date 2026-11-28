@@ -50,11 +50,12 @@ public class CombatManager {
 
     // Method to be called a GUI button to make the player attack with their equipped weapon
     public int playerAttack(){
-        // SWING you can use this to display to the user through the GUI what weapon the user is hitting with
-        // you could do something like
-        //  (this.player.getName() + " used " + playerWeapon.getName() + " and dealt " + damage + " damage!")
-        InvObjects playerWeapon = this.player.getActiveWeapon();
-        int damage = this.boss.attack();
+
+        //attack with the player's currently equipped weapon
+        int damage = this.player.attack();
+
+        //take that damage out of the boss's health
+        this.boss.setHealth(this.boss.getHealth() - damage);
 
         return damage;
     }
@@ -91,7 +92,7 @@ public class CombatManager {
         if (player.useItemById(SHIELD_POTION_ID)) {
 
             // if a potion was used, get a quick recount
-            sPotsRemaining = this.player.countItemById(SHIELD_POTION_ID);
+            sPotsRemaining = getSPots();
 
             // SWING!! maybe put some text on the screen or something?
             System.out.println("You drank a Shield Potion! 3 turns of halved damage!");
@@ -122,7 +123,12 @@ public class CombatManager {
         damage *= this.player.getDamageReduction();
 
         //since damage is going to be all integers, round down the damage taken.
-        return (int) Math.floor(damage);
+        int flooredDamage = (int) Math.floor(damage);
+
+        //DAMAGE THE PLAYER!
+        this.player.setHealth(this.player.getHealth() - flooredDamage);
+
+        return flooredDamage;
     }
 
     // advances both the player's turn and the boss
@@ -161,5 +167,9 @@ public class CombatManager {
         System.out.println("YOU DIED! GAME OVER");
         System.out.println("Held gold: " + gold);
     }
+
+    //getters for number of each potion in the player's inventory
+    public int getSPots() {return this.player.countItemById(SHIELD_POTION_ID);}
+    public int getHPots() {return this.player.countItemById(HEALTH_POTION_ID);}
 
 }
