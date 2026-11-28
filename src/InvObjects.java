@@ -42,9 +42,6 @@ class Potions extends InvObjects {
     private final float DAMAGE_REDUCTION = 2;
     private final int DURATION = 3;
 
-    private int shieldTurnsRemaining = 0;
-    private boolean potionIsActive = false;
-
 
     // 1-arg constructor. Input ID. Currently has to be health or shield potion.
     public Potions(String id) {
