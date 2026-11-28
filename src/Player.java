@@ -116,7 +116,7 @@ public class Player {
         return count;
     }
 
-
+    //Activates the damage reduction from the potion.
     public void shieldActivate(int duration, float reduction){
 
         //set the shield to 3 turns remaining and the reduction to half
@@ -166,14 +166,14 @@ public class Player {
             this.shieldTurnsRemaining--;
 
             //just double make sure that the damage reduction goes back to normal
-            if (this.shieldTurnsRemaining == 0){
+            if (this.shieldTurnsRemaining <= 0){
                 this.damageReduction = 1;
                 this.shieldActive = false;
             }
         }
     }
-    //at the start/end of combat, used to reset turn count
-    public void turnReset(){this.turn = 0;}
+    //at the start/end of combat, used to reset turn count and shield reduction
+    public void turnReset(){this.turn = 0; this.damageReduction = 1;}
     public int getTurn(){return this.turn;}
 
     //get the damage reduction (for when the shield is active vs not)
