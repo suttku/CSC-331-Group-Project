@@ -86,12 +86,13 @@ public class Player {
     public boolean useItemById(String id){
         boolean found = false;
 
-        //check through inventory for item matching the id
-        for (InvObjects item: this.inventory){
+        //check through item in the inventory until found is true
+        for (int i = 0; i < this.inventory.size() && !found; i++){
 
-            //if found, use that item and set found true
-            if (item.getId().equals(id)){
-                this.use(item);
+            //if current item is the one we're looking for by id:
+            if (this.inventory.get(i).getId().equals(id)){
+                //use the item and mark that we found it
+                this.use(this.inventory.get(i));
                 found = true;
             }
         }
@@ -202,6 +203,6 @@ public class Player {
 
 
 
-    public String toString() {return "Name: " + this.name + "\nHealth: " + this.health + "/" + this.healthMax + "\n";}
+    public String toString() {return "Name: " + this.name + " Health: " + this.health + "/" + this.healthMax + "";}
 
 }
