@@ -1,11 +1,19 @@
+//utility for getting a random number
+import java.util.Random;
+
+//utility for using scanner for reading
 import java.util.Scanner;
 
+//parent class for rooms, with a constructor for name and description
 public class Room {
+
+    //Creates a string variable
     String name;
+
+    //Creates a string variable
     String description;
 
-    Scanner input = new Scanner(System.in);
-
+    //constructor method for getting the string 
     public Room(String name, String description) {
         this.name = name;
         this.description = description;
@@ -32,6 +40,8 @@ class Gold extends Room {
     @Override
     public void interact(Player player) {
         System.out.println("[Stub] adding gold to player...");
+        player.addGold(goldAmount);
+        System.out.println("You collected " + goldAmount + " gold. Total gold: " + player.getGold());
     }
 
 }
@@ -48,7 +58,24 @@ class Chest extends Room {
 
     @Override
     public void interact(Player player) {
-        System.out.println("[Stub] Opening chest... giving item...");
+        Random rand = new Random();
+        InvObjects reward;
+
+        if (rand.nextBoolean()) {
+            if (rand.nextBoolean()) {
+                reward = new Potions("health");
+            } else {
+                reward = new Potions("shield");
+            }
+        } else {
+            Weapons[] availableWeapons = InvObjects.getWeaponList();
+            int randIndex = rand.nextInt(availableWeapons.length);
+            reward = InvObjects.getWeapon(randIndex);
+        }
+
+        player.collect(reward);
+        System.out.println("You opened the chest and obtained: " + reward.getName());
+
     }
 }
 
@@ -56,144 +83,86 @@ class Shop extends Room {
     static String name = "Shop room";
     static String description = "You enter the shop and a goblin is sitting there. What would you " +
             "like to purchase? ";
+
+    private static final int HEALTH_POTION_COST = 5;
+    private static final int SHIELD_POTION_COST = 7;
+    private static final int WEAPON_COST = 10;
+
     public Shop() {super(name, description); }
 
     @Override
     public void interact(Player player) {
-        System.out.println("");
-    }
-}
-class Gamble extends Room {
-    static String name = "Gambling room";
-    static String description = "You enter a room. The center has a table with a six sided dice. " +
-            "you type your guess on if it is going to be more, less, or equal to three, " +
-            "or you can guess a number. Guessing a specific number triples your bet, guessing more " +
-            "less than three give you double your bet. ";
-    public Gamble() {super(name, description); }
+    Scanner scanner = new Scanner(System.in);
+    Weapons[] weapons = InvObjects.getWeaponList();
+    Random shopRand = new Random();
+    InvObjects shopWeapon = null;
+        if (weapons != null && weapons.length > 0) {
+            int randIndex = shopRand.nextInt(weapons.length);
+            shopWeapon = weapons[randIndex];
+        }
 
-    @Override
-    public void interact(Player player) {
-        System.out.println("");
+    boolean shopping = true;
+    while (shopping) {
+
+        System.out.println("Your gold: " + player.getGold());
+        System.out.println("Goblin's wares:");
+        System.out.println(" 1. Health Potion (" + HEALTH_POTION_COST + " gold");
+        System.out.println(" 2. Shield Potion (" + SHIELD_POTION_COST + " gold");
+        if (shopWeapon != null) {
+            System.out.println(" 3. " + shopWeapon.getName() + " (" + WEAPON_COST + " gold)");
+        }
+        System.out.println(" 0. Leave shop");
+        System.out.print("Enter your choice: ");
+
+        if (!scanner.hasNextInt()) {
+            System.out.println("Invalid input. You step away from the goblin.");
+            return;
+        }
+
+        int choice = scanner.nextInt();
+
+        switch (choice) {
+            case 1:
+                buyItem(player, new Potions("health"), HEALTH_POTION_COST);
+                break;
+            case 2:
+                buyItem(player, new Potions("shield"), SHIELD_POTION_COST);
+                break;
+            case 3:
+                if (shopWeapon != null) {
+                    buyItem(player, shopWeapon, WEAPON_COST);
+                } else {
+                    System.out.println("No weapons available right now.");
+                }
+                break;
+            case 0:
+                System.out.println("You decide to leave the shop.");
+                shopping = false;
+                break;
+            default:
+                System.out.println("That's not an option. Try again or enter 0 to leave.");
+                break;
+            }
+        }
+    }
+
+    private void buyItem(Player player, InvObjects item, int cost) {
+        if (player.getGold() < cost) {
+            System.out.println("Not enough gold. You have " + player.getGold() + " gold, need " + cost + ".");
+            return;
+        }
+
+        player.addGold(-cost);
+        player.collect(item);
+        System.out.println("Purchased " + item.getName() + " for " + cost + " gold: " + player.getGold());
+
     }
 }
+
 class BossRoom extends Room {
     static String name = "Smaug";
     static String description = "You finally reach the end, you walk around the room to search for" +
             "the exit, yet you find a monster the is standing between you and your only way out. " +
             "Now is the time to fight.";
     public BossRoom(Player player) {super(name, description); }
-
-    //BATTLE START!!!
-    @Override
-    public void interact(Player player) {
-
-        // create the boss
-        Boss boss = new Boss("boss", name, 100, 100);
-
-        // initiate the fight!
-        CombatManager fight = new CombatManager(player, boss);
-
-        // resets the turn count and shield reduction (if applicable) for the player and boss
-        fight.turnReset();
-
-        // Keep the fight going until it's over (either side runs out of health)
-        while (!fight.isBattleOver()) {
-
-            /* SWING!!! here is where the player's health/healthMax, boss health/healthMax needs to be shown!
-           the player also has a boolean for if the shield is active if you want to display that.
-           There are methods to count how many of each potion remain `getSPots()` and `getHPots()` (returns int).
-           I'll make some variables here for that if you want to use them. (otherwise they'll go unsused probably)
-         */
-            //update all these variables. Likely to be used for updating the GUI.
-            int playerHealth = player.getHealth();
-            int playerHealthMax = player.getHealthMax();
-            int bossHealth = boss.getHealth();
-            int bossHealthMax = boss.getHealthMax();
-            int hPotsRemaining = fight.getHPots();
-            int sPotsRemaining = fight.getSPots();
-
-            //boolean for if the player has taken their turn. trying to use a potion when none exist keeps this false.
-            boolean turnTaken = false;
-
-            while (!turnTaken) {
-            /* SWING! Right here is where we need the player to select their choice.
-             basically, remove my java Scanner stuff and replace
-              each "if choice [1/2/3]" blocks with your "if [atk/h/s] button pressed"
-            */
-
-                // for console version of fighting, print the menu
-                System.out.println("\nChoose your action (type 1, 2, or 3):");
-                System.out.println("1. Attack");
-                System.out.println("2. Health Potion (" + fight.getHPots() + ")");
-                System.out.println("3. Shield Potion (" + fight.getSPots() + ")");
-                System.out.print("> ");
-
-                // get the player's choice
-                String choice = input.next().trim();
-
-                // attack or use a potion depending on the player's choice.
-                // Choice 1: attack (always counts as taking a turn)
-                if (choice.contains("1")) {
-                    int damage = fight.playerAttack();
-                    System.out.println(player.getName() + " attacked for " + damage + " damage!");
-                    turnTaken = true;
-                }
-                // Choice 2: Health Potion
-                else if (choice.contains("2")) {
-                    //this returns a boolean for whether to have the turn get taken or not
-                    turnTaken = fight.playerUseHealthPotion();
-
-                    // if the potion was drank
-                    if (turnTaken) {
-                        System.out.println("You drank a Health Potion!");
-                    }
-                    // if there are no potions
-                    else {
-                        System.out.println("You're out of Health Potions! Pick another action.");
-                    }
-                }
-                // Choice 3: Shield Potion
-                else if (choice.contains("3")) {
-                    //this returns a boolean for whether to have the turn get taken or not
-                    turnTaken = fight.playerUseShieldPotion();
-
-                    // if the potion was drank
-                    if (turnTaken) {
-                        System.out.println("You drank a Shield Potion! Damage halved for 3 turns.");
-                    }
-                    // if there are no potions
-                    else {
-                        System.out.println("You're out of Shield Potions! Pick another action.");
-                    }
-
-                    //make the person choose again.
-                } else {
-                    System.out.println("Invalid choice. Type 1, 2, or 3.\n> ");
-                }
-            }//end while !turnTaken
-
-
-            //if the player has made a valid turn
-            if (turnTaken){
-                //and if the fight is not yet over:
-                if (!fight.isBattleOver()){
-                    //the boss gets to attack
-                    int bDamage = fight.bossTurn();
-
-                    System.out.println(boss.getName() + " attacked for " + bDamage + " damage!");
-                }
-            }
-
-            //advance the turn number (boss attack depends on turn number) + potion timer
-            fight.turnAdvance();
-
-        }//end while !isBattleOver()
-
-        // SWING
-        // if the player hasn't died, print that the fight is over. Maybe make this a win screen
-        if (player.getHealth() > 0){
-            System.out.println("FIGHT OVER!");
-        }
-    }
 }
-
