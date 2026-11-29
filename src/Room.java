@@ -184,6 +184,9 @@ class BossRoom extends Room {
                 }
             }
 
+            //advance the turn number (boss attack depends on turn number) + potion timer
+            fight.turnAdvance();
+
         }//end while !isBattleOver()
 
         // SWING
