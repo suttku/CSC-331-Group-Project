@@ -134,14 +134,32 @@ public class CombatManager {
     // advances both the player's turn and the boss
     public void turnAdvance(){
         //player's turn advance also ticks down the shield potion timer
-        player.turnAdvance();
-        boss.turnAdvance();
+        this.player.turnAdvance();
+        this.boss.turnAdvance();
     }
+    
     //resets both the player's turn and the boss
     public void turnReset(){
         //player's turn reset also resets the shield reduction to 1 (none)
         player.turnReset();
         boss.turnReset();
+    }
+
+    public int getTurn(){
+        int turn = 0;
+        int pTurn = this.player.getTurn();
+        int bTurn = this.boss.getTurn();
+
+        //if both turns have advanced, use the advanced turn count
+        if (pTurn == bTurn){
+            turn = this.player.getTurn();
+        }
+        //if only one has advanced, use the earlier number (player goes first, so would have larger turn number)
+        else {
+            turn = this.boss.getTurn();
+        }
+
+        return turn;
     }
 
     // flag that controls whether combat is done or still ongoing.
