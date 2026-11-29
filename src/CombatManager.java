@@ -16,10 +16,9 @@ public class CombatManager {
        But I'm making it so in the combat screen, many of these methods are what the player will click on a GUI.
        There will likely be a GUI button for the methods of each of these actions:
        playerAttack (returns int value of damage),
-       playerInventory (lists the items in the inventory, including weapons. Also counts potion amounts),
        playerUseHealPotion and playerUseShieldPotion (will show how many the player has after they see their inventory)
-       I don't know if you want to just have each potion button on screen or if you want to have
-        to open the inventory first. I don't know how the GUI software works, so that's up to you :)
+       I currently have it so it shows the potions and their counts next to it
+        I don't know how the GUI software works, so good luck :)
        Oh, and there's a gameOver() method. You should make that display a game over screen. (maybe have it display a
         score or something? Like gold count maybe?)
      */
