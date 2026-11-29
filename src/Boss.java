@@ -144,5 +144,3 @@ public class Boss {
 
     public String toString() {return "Name: " + this.name + "\nHealth: " + this.health + "/" + this.healthMax + "\n";}
 }
-
-
