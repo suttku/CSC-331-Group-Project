@@ -63,7 +63,7 @@ public class Player {
                 //remove it from the inventory
                 this.inventory.remove(item);
 
-            // If the item selected was a weapon:
+                // If the item selected was a weapon:
             } else if (item instanceof Weapons) {
 
                 // print "Equipped [Item]"
@@ -74,13 +74,48 @@ public class Player {
 
             }
 
-        // If the inventory doesn't have the item, make that known.
+            // If the inventory doesn't have the item, make that known.
         } else{
 
             //item doesn't exist
             System.out.println("item no existo");
         }
     }//end use
+
+    //This method looks for an item by its ID and uses it if found. If not, returns false.
+    public boolean useItemById(String id){
+        boolean found = false;
+
+        //check through inventory for item matching the id
+        for (InvObjects item: this.inventory){
+
+            //if found, use that item and set found true
+            if (item.getId().equals(id)){
+                this.use(item);
+                found = true;
+            }
+        }
+
+        return found;
+    }
+
+    //similar to the last method,
+    //searches for all instances of an item matching a given id and returns how many exist
+    public int countItemById(String id){
+        int count = 0;
+
+        //check through inventory for item matching the id
+        for (InvObjects item: this.inventory){
+
+            //if found, add 1 to the count
+            if (item.getId().equals(id)){
+                count++;
+            }
+        }
+
+        return count;
+    }
+
 
     public float shieldActivate(int duration, float reduction){
 
@@ -113,8 +148,8 @@ public class Player {
             // if successful, attack and return damage from that weapon
             damage = Weapons.attack((Weapons) this.activeWeapon);
 
-        // if cast failed, then a Weapons weapon isn't equipped. Print that and deal no damage.
-        // This shouldn't actually come into play unless the user *somehow* equips a potion in their weapon slot
+            // if cast failed, then a Weapons weapon isn't equipped. Print that and deal no damage.
+            // This shouldn't actually come into play unless the user *somehow* equips a potion in their weapon slot
         } catch (ClassCastException e) {
             System.out.println("You don't have a weapon equipped.");
         }
@@ -142,9 +177,6 @@ public class Player {
     //at the start/end of combat, used to reset turn count
     public void turnReset(){this.turn = 0;}
     public int getTurn(){return this.turn;}
-
-    //get if the shield potion is active or not (will be checked in CombatManager when Boss attacks)
-    public boolean isShieldActive() {return this.shieldActive;}
 
     //get the damage reduction (for when the shield is active vs not)
     public float getDamageReduction() {return this.damageReduction;}
