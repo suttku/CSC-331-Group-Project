@@ -6,7 +6,6 @@ public class mapGenerator {
     final String chest = "C";
     final String gold = "G";
     final String shop = "S";
-    final String bet = "B";
     final String boss = "Boss";
     final int mapLength = 10;
     final int mapWidth = 7;
@@ -32,10 +31,9 @@ public class mapGenerator {
     }
 
     public String randRoom() {
-        String[] roomTypes = {chest, gold, shop, bet};
+        String[] roomTypes = {chest, gold, shop};
         int randIndex = rand.nextInt(roomTypes.length);
-        String pickedRoom = roomTypes[randIndex] + " ";
-        return pickedRoom;
+        return roomTypes[randIndex] + " ";
     }
 
     public int linkNum(int r, int c) {
@@ -99,7 +97,7 @@ public class mapGenerator {
 
     }
 
-    public void mapFinal(Player player) {
+    public void mapFinal(Player player) throws Exception {
         mapInitializer();
         populator();
         displayMap();
@@ -116,14 +114,12 @@ public class mapGenerator {
                 return new Chest();
             case "S":
                 return new Shop();
-            case "B":
-                return new Gamble();
             default:
                 return new Room("Unknown Room", "An empty room.");
         }
     }
 
-    public void mapProgression(Player player) {
+    public void mapProgression(Player player) throws Exception {
         Scanner input = new Scanner(System.in);
 
         int pRow = 0;
@@ -206,7 +202,7 @@ public class mapGenerator {
             }
         }
 
-        System.out.println("\nYou have reached the end of the map! Ready for your boss logic here.");
-        input.close();
+        System.out.println("\nYou have reached the end of the map! Entering the boss room.");
+        Boss  boss = new Boss("boss_smaug", "Smaug", 100, 100);
     }
 }
