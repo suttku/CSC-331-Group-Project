@@ -30,7 +30,7 @@ public class Player {
 
 
     // 1 arg constructor. Input name.
-    public Player (String name) throws Exception {
+    public Player (String name){
         this.name = name;
     }
 
