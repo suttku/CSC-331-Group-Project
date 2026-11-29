@@ -5,6 +5,11 @@ public class CombatManager {
     private final Boss boss;
     private final Player player;
 
+    private final String HEALTH_POTION_ID = "health";
+    private final String SHIELD_POTION_ID = "shield";
+    private int hPotsRemaining = 0;
+    private int sPotsRemaining = 0;
+
     //Hello GUI Manager!
     /* This class is where you're gonna be assigning most the gui buttons to.
        Each method isn't gonna output much to the screen. I don't know how you want to do that.
@@ -35,8 +40,15 @@ public class CombatManager {
         this.player = player;
         this.boss = boss;
 
+        // SWING! can you display this number next to the potion name on the ui?
+        // like "Health Potion (1)" if there's 1
+        hPotsRemaining = this.player.countItemById(HEALTH_POTION_ID);
+        sPotsRemaining = this.player.countItemById(SHIELD_POTION_ID);
+
+
     }
 
+    // Method to be called a GUI button to make the player attack with their equipped weapon
     public int playerAttack(){
         // SWING you can use this to display to the user through the GUI what weapon the user is hitting with
         // you could do something like
@@ -47,12 +59,41 @@ public class CombatManager {
         return damage;
     }
 
+    // Method to be called a GUI button to make the player use a health potion
     public void playerUseHealthPotion(){
+
+        // if true, potion was used. False, nothing happened.
+        if (player.useItemById(HEALTH_POTION_ID)) {
+
+            // if a potion was used, get a quick recount
+            hPotsRemaining = this.player.countItemById(HEALTH_POTION_ID);
+
+            // SWING!! maybe put some text on the screen or something?
+            System.out.println("You drank a Health Potion! Health is now " +
+                    player.getHealth() + "/" + player.getHealthMax());
+        }
+        else {
+            System.out.println("You have no healing potions");
+        }
 
 
     }
 
+    // Method to be called a GUI button to make the player use a shield potion
     public void playerUseShieldPotion(){
+
+        // if true, potion was used. False, nothing happened.
+        if (player.useItemById(SHIELD_POTION_ID)) {
+
+            // if a potion was used, get a quick recount
+            sPotsRemaining = this.player.countItemById(SHIELD_POTION_ID);
+
+            // SWING!! maybe put some text on the screen or something?
+            System.out.println("You drank a Shield Potion! 3 turns of halved damage!");
+        }
+        else {
+            System.out.println("You have no shield potions");
+        }
 
 
     }
@@ -70,7 +111,8 @@ public class CombatManager {
         float damage = this.boss.attack();
 
         //multiply the damage by any possible reduction the player might have
-        damage *= player.getDamageReduction();
+        // no potion = 1x damage; yes potion = 0.5x damage
+        damage *= this.player.getDamageReduction();
 
         //since damage is going to be all integers, round down the damage taken.
         return (int) Math.floor(damage);
