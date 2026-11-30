@@ -30,7 +30,7 @@ public class Player {
 
 
     // 1 arg constructor. Input name.
-    public Player (String name) throws Exception {
+    public Player (String name){
         this.name = name;
     }
 
@@ -86,12 +86,13 @@ public class Player {
     public boolean useItemById(String id){
         boolean found = false;
 
-        //check through inventory for item matching the id
-        for (InvObjects item: this.inventory){
+        //check through item in the inventory until found is true
+        for (int i = 0; i < this.inventory.size() && !found; i++){
 
-            //if found, use that item and set found true
-            if (item.getId().equals(id)){
-                this.use(item);
+            //if current item is the one we're looking for by id:
+            if (this.inventory.get(i).getId().equals(id)){
+                //use the item and mark that we found it
+                this.use(this.inventory.get(i));
                 found = true;
             }
         }
@@ -116,8 +117,8 @@ public class Player {
         return count;
     }
 
-
-    public float shieldActivate(int duration, float reduction){
+    //Activates the damage reduction from the potion.
+    public void shieldActivate(int duration, float reduction){
 
         //set the shield to 3 turns remaining and the reduction to half
         this.shieldTurnsRemaining = duration;
@@ -133,8 +134,6 @@ public class Player {
             this.damageReduction = 1;
             this.shieldActive = false;
         }
-
-        return this.damageReduction;
     }
 
 
@@ -168,14 +167,14 @@ public class Player {
             this.shieldTurnsRemaining--;
 
             //just double make sure that the damage reduction goes back to normal
-            if (this.shieldTurnsRemaining == 0){
+            if (this.shieldTurnsRemaining <= 0){
                 this.damageReduction = 1;
                 this.shieldActive = false;
             }
         }
     }
-    //at the start/end of combat, used to reset turn count
-    public void turnReset(){this.turn = 0;}
+    //at the start/end of combat, used to reset turn count and shield reduction
+    public void turnReset(){this.turn = 0; this.damageReduction = 1;}
     public int getTurn(){return this.turn;}
 
     //get the damage reduction (for when the shield is active vs not)
@@ -204,6 +203,6 @@ public class Player {
 
 
 
-    public String toString() {return "Name: " + this.name + "\nHealth: " + this.health + "/" + this.healthMax + "\n";}
+    public String toString() {return "Name: " + this.name + " Health: " + this.health + "/" + this.healthMax + "";}
 
 }
