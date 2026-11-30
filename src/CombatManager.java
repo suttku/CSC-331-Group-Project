@@ -16,10 +16,9 @@ public class CombatManager {
        But I'm making it so in the combat screen, many of these methods are what the player will click on a GUI.
        There will likely be a GUI button for the methods of each of these actions:
        playerAttack (returns int value of damage),
-       playerInventory (lists the items in the inventory, including weapons. Also counts potion amounts),
        playerUseHealPotion and playerUseShieldPotion (will show how many the player has after they see their inventory)
-       I don't know if you want to just have each potion button on screen or if you want to have
-        to open the inventory first. I don't know how the GUI software works, so that's up to you :)
+       I currently have it so it shows the potions and their counts next to it
+        I don't know how the GUI software works, so good luck :)
        Oh, and there's a gameOver() method. You should make that display a game over screen. (maybe have it display a
         score or something? Like gold count maybe?)
      */
@@ -50,17 +49,20 @@ public class CombatManager {
 
     // Method to be called a GUI button to make the player attack with their equipped weapon
     public int playerAttack(){
-        // SWING you can use this to display to the user through the GUI what weapon the user is hitting with
-        // you could do something like
-        //  (this.player.getName() + " used " + playerWeapon.getName() + " and dealt " + damage + " damage!")
-        InvObjects playerWeapon = this.player.getActiveWeapon();
-        int damage = this.boss.attack();
+
+        //attack with the player's currently equipped weapon
+        int damage = this.player.attack();
+
+        //take that damage out of the boss's health
+        this.boss.setHealth(this.boss.getHealth() - damage);
 
         return damage;
     }
 
-    // Method to be called a GUI button to make the player use a health potion
-    public void playerUseHealthPotion(){
+    // Method to be called by a GUI button to
+    //  make the player use a health potion. returns if this action would consume the player's turn or not.
+    public boolean playerUseHealthPotion(){
+        boolean usedTurn = false;
 
         // if true, potion was used. False, nothing happened.
         if (player.useItemById(HEALTH_POTION_ID)) {
@@ -71,31 +73,35 @@ public class CombatManager {
             // SWING!! maybe put some text on the screen or something?
             System.out.println("You drank a Health Potion! Health is now " +
                     player.getHealth() + "/" + player.getHealthMax());
+            usedTurn = true;
         }
         else {
             System.out.println("You have no healing potions");
         }
 
-
+        return usedTurn;
     }
 
-    // Method to be called a GUI button to make the player use a shield potion
-    public void playerUseShieldPotion(){
+    // Method to be called by a GUI button to
+    //  make the player use a shield potion. returns if this action would consume the player's turn or not.
+    public boolean playerUseShieldPotion(){
+        boolean usedTurn = false;
 
         // if true, potion was used. False, nothing happened.
         if (player.useItemById(SHIELD_POTION_ID)) {
 
             // if a potion was used, get a quick recount
-            sPotsRemaining = this.player.countItemById(SHIELD_POTION_ID);
+            sPotsRemaining = getSPots();
 
             // SWING!! maybe put some text on the screen or something?
             System.out.println("You drank a Shield Potion! 3 turns of halved damage!");
+            usedTurn = true;
         }
         else {
             System.out.println("You have no shield potions");
         }
 
-
+        return usedTurn;
     }
 
     //CombatManager version of boss attacking. This all handles creating the boss's attack pattern,
@@ -107,6 +113,7 @@ public class CombatManager {
          (this.boss.getName + " used " + bossWeapon.getName() + "and dealt " + damage + " damage!")
          BE AWARE!!! there's a boss weapon with id "wait" that deals 0 damage.
          Please print out a different message for that weapon, thanks! */
+        // this
         Weapons bossWeapon = this.boss.getCurrentWeapon();
         float damage = this.boss.attack();
 
@@ -115,7 +122,43 @@ public class CombatManager {
         damage *= this.player.getDamageReduction();
 
         //since damage is going to be all integers, round down the damage taken.
-        return (int) Math.floor(damage);
+        int flooredDamage = (int) Math.floor(damage);
+
+        //DAMAGE THE PLAYER!
+        this.player.setHealth(this.player.getHealth() - flooredDamage);
+
+        return flooredDamage;
+    }
+
+    // advances both the player's turn and the boss
+    public void turnAdvance(){
+        //player's turn advance also ticks down the shield potion timer
+        this.player.turnAdvance();
+        this.boss.turnAdvance();
+    }
+
+    //resets both the player's turn and the boss
+    public void turnReset(){
+        //player's turn reset also resets the shield reduction to 1 (none)
+        player.turnReset();
+        boss.turnReset();
+    }
+
+    public int getTurn(){
+        int turn = 0;
+        int pTurn = this.player.getTurn();
+        int bTurn = this.boss.getTurn();
+
+        //if both turns have advanced, use the advanced turn count
+        if (pTurn == bTurn){
+            turn = this.player.getTurn();
+        }
+        //if only one has advanced, use the earlier number (player goes first, so would have larger turn number)
+        else {
+            turn = this.boss.getTurn();
+        }
+
+        return turn;
     }
 
     // flag that controls whether combat is done or still ongoing.
@@ -141,5 +184,9 @@ public class CombatManager {
         System.out.println("YOU DIED! GAME OVER");
         System.out.println("Held gold: " + gold);
     }
+
+    //getters for number of each potion in the player's inventory
+    public int getSPots() {return this.player.countItemById(SHIELD_POTION_ID);}
+    public int getHPots() {return this.player.countItemById(HEALTH_POTION_ID);}
 
 }
