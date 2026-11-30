@@ -182,17 +182,17 @@ class Shop extends Room {
     //The shop should have a shield potion, health potion, and a random weapon.
     public void interact(Player player) {
 
-    //scanner variable allowing user to type
-    Scanner scanner = new Scanner(System.in);
+        //scanner variable allowing user to type
+        Scanner scanner = new Scanner(System.in);
 
-    //weapons array variable for creating an array of the weapons list
-    Weapons[] weapons = InvObjects.getWeaponList();
+        //weapons array variable for creating an array of the weapons list
+        Weapons[] weapons = InvObjects.getWeaponList();
 
-    //random variable
-    Random shopRand = new Random();
+        //random variable
+        Random shopRand = new Random();
 
-    //InvObjects variable set to null
-    InvObjects shopWeapon = null;
+        //InvObjects variable set to null
+        InvObjects shopWeapon = null;
 
         //if weapons is not null and the length is greater than 0
         if (weapons != null && weapons.length > 0) {
@@ -204,116 +204,116 @@ class Shop extends Room {
             shopWeapon = weapons[randIndex];
         }
 
-    //boolean variable set to true
-    boolean shopping = true;
+        //boolean variable set to true
+        boolean shopping = true;
 
-    //while shopping is true
-    while (shopping) {
+        //while shopping is true
+        while (shopping) {
 
-        //prints your gold amount
-        System.out.println("Your gold: " + player.getGold());
+            //prints your gold amount
+            System.out.println("Your gold: " + player.getGold());
 
-        //prints Goblin's wares:
-        System.out.println("Goblin's wares:");
+            //prints Goblin's wares:
+            System.out.println("Goblin's wares:");
 
-        //Prints the health potion and its cost and the number associated with it
-        System.out.println(" 1. Health Potion (" + HEALTH_POTION_COST + " gold");
+            //Prints the health potion and its cost and the number associated with it
+            System.out.println(" 1. Health Potion (" + HEALTH_POTION_COST + " gold");
 
-        //Prints the shield potion, its cost, and the number associated with it
-        System.out.println(" 2. Shield Potion (" + SHIELD_POTION_COST + " gold");
+            //Prints the shield potion, its cost, and the number associated with it
+            System.out.println(" 2. Shield Potion (" + SHIELD_POTION_COST + " gold");
 
-        //if shop weapon is not null
-        if (shopWeapon != null) {
+            //if shop weapon is not null
+            if (shopWeapon != null) {
 
-            //prints the shop weapons name, its cost, and the number associated with it
-            System.out.println(" 3. " + shopWeapon.getName() + " (" + WEAPON_COST + " gold)");
-        }
+                //prints the shop weapons name, its cost, and the number associated with it
+                System.out.println(" 3. " + shopWeapon.getName() + " (" + WEAPON_COST + " gold)");
+            }
 
-        //print leave shop with 0 associated with it
-        System.out.println(" 0. Leave shop");
+            //print leave shop with 0 associated with it
+            System.out.println(" 0. Leave shop");
 
-        //Prompts the user to enter the number associated with the item that the player would like
-        // to purchase
-        System.out.print("Enter your choice: ");
+            //Prompts the user to enter the number associated with the item that the player would like
+            // to purchase
+            System.out.print("Enter your choice: ");
 
-        //if the user types anything other than an int
-        if (!scanner.hasNextInt()) {
+            //if the user types anything other than an int
+            if (!scanner.hasNextInt()) {
 
-            //tells the user that the input is invalid and that you are stepping away from the goblin
-            System.out.println("Invalid input. You step away from the goblin.");
+                //tells the user that the input is invalid and that you are stepping away from the goblin
+                System.out.println("Invalid input. You step away from the goblin.");
 
-            //returns nothing
-            return;
-        }
+                //returns nothing
+                return;
+            }
 
-        //int variable set to the users input
-        int choice = scanner.nextInt();
+            //int variable set to the users input
+            int choice = scanner.nextInt();
 
-        //switch for going to the specific number the user put in and uses buy helper method for
-        // updating the users gold and inventory
-        switch (choice) {
+            //switch for going to the specific number the user put in and uses buy helper method for
+            // updating the users gold and inventory
+            switch (choice) {
 
-            //in the case that the user typed one
-            case 1:
+                //in the case that the user typed one
+                case 1:
 
-                //calls buyItem and adds a health potion to the users inventory and updates
-                // the players gold
-                buyItem(player, new Potions("health"), HEALTH_POTION_COST);
+                    //calls buyItem and adds a health potion to the users inventory and updates
+                    // the players gold
+                    buyItem(player, new Potions("health"), HEALTH_POTION_COST);
 
-                //breaks out of the switch
-                break;
+                    //breaks out of the switch
+                    break;
 
-            //in the case that the user typed two
-            case 2:
+                //in the case that the user typed two
+                case 2:
 
-                //calls buyItem and adds a shield potion to the users inventory and updates
-                // the player's gold amount.
-                buyItem(player, new Potions("shield"), SHIELD_POTION_COST);
+                    //calls buyItem and adds a shield potion to the users inventory and updates
+                    // the player's gold amount.
+                    buyItem(player, new Potions("shield"), SHIELD_POTION_COST);
 
-                //breaks out of the switch
-                break;
+                    //breaks out of the switch
+                    break;
 
-            //in the case that the user typed 3
-            case 3:
+                //in the case that the user typed 3
+                case 3:
 
-                //if the shop weapon is not null
-                if (shopWeapon != null) {
+                    //if the shop weapon is not null
+                    if (shopWeapon != null) {
 
-                    //calls buyItem, adds weapon to the player's inventory and updates the player's
-                    // gold amount
-                    buyItem(player, shopWeapon, WEAPON_COST);
+                        //calls buyItem, adds weapon to the player's inventory and updates the player's
+                        // gold amount
+                        buyItem(player, shopWeapon, WEAPON_COST);
 
-                    //else
-                } else {
+                        //else
+                    } else {
 
-                    //tells the user that there are no weapons available
-                    System.out.println("No weapons available right now.");
-                }
+                        //tells the user that there are no weapons available
+                        System.out.println("No weapons available right now.");
+                    }
 
-                //breaks out of the switch
-                break;
+                    //breaks out of the switch
+                    break;
 
-            //in the case that the user types 0
-            case 0:
+                //in the case that the user types 0
+                case 0:
 
-                //lets the user know that they decided to leave the shop
-                System.out.println("You decide to leave the shop.");
+                    //lets the user know that they decided to leave the shop
+                    System.out.println("You decide to leave the shop.");
 
-                //sets shopping to false
-                shopping = false;
+                    //sets shopping to false
+                    shopping = false;
 
-                //breaks out of the switch
-                break;
+                    //breaks out of the switch
+                    break;
 
-            //default case
-            default:
+                //default case
+                default:
 
-                //lets the player know that the user typed an incorrect choice, and tells the user
-                // to either try another item or to leave
-                System.out.println("That's not an option. Try again or enter 0 to leave.");
+                    //lets the player know that the user typed an incorrect choice, and tells the user
+                    // to either try another item or to leave
+                    System.out.println("That's not an option. Try again or enter 0 to leave.");
 
-                //breaks out of the switch
-                break;
+                    //breaks out of the switch
+                    break;
             }
         }
     }
@@ -356,6 +356,7 @@ class BossRoom extends Room {
     //BATTLE START!!!
     @Override
     public void interact(Player player) {
+        Scanner input = new Scanner(System.in);
 
         // create the boss
         Boss boss = new Boss("boss", name, 100, 100);
