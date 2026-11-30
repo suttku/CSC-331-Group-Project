@@ -46,7 +46,7 @@ public class Boss {
 
 
     // 4-arg constructor. Requires id, name, max health, and current health.
-    public Boss(String id, String name, int healthMax, int health) throws Exception {
+    public Boss(String id, String name, int healthMax, int health){
 
         this.id = id;
         this.name = name;
@@ -129,6 +129,7 @@ public class Boss {
 
     //at the start/end of combat, used to reset turn count
     public void turnReset(){this.turn = 0;}
+    public int getTurn() {return this.turn;}
 
     // getter for Name and ID
     public String getId(){return this.id;}
@@ -142,5 +143,9 @@ public class Boss {
     public int getHealthMax(){return this.healthMax;}
     public void setHealthMax(int value){this.healthMax = value;}
 
-    public String toString() {return "Name: " + this.name + "\nHealth: " + this.health + "/" + this.healthMax + "\n";}
+    public String toString() {return "Name: " + this.name + " Health: " + this.health + "/" + this.healthMax + "";}
+
+
 }
+
+
