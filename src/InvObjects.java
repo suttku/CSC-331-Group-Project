@@ -42,9 +42,6 @@ class Potions extends InvObjects {
     private final float DAMAGE_REDUCTION = 2;
     private final int DURATION = 3;
 
-    private int shieldTurnsRemaining = 0;
-    private boolean potionIsActive = false;
-
 
     // 1-arg constructor. Input ID. Currently has to be health or shield potion.
     public Potions(String id) {
@@ -109,8 +106,7 @@ class Weapons extends InvObjects {
 
 
     // create the weapon by passing in each of it's attributes
-    // I changed the weapon list from being made in main to being here, so I had to add a throws Exception here
-    public Weapons(String id, String name, int damageMin, int damageMax, double accuracy, double critChance) throws Exception {
+    public Weapons(String id, String name, int damageMin, int damageMax, double accuracy, double critChance) {
 
         //the "this." means the attribute for this specific instance (or individual weapon)
         //the non "this." versions are the inputs passed into the method
@@ -190,10 +186,11 @@ class Generate {
     final static int LINES_PER_WEAPON = 6;
 
     // File path for the weapons file
-    final static String WEAPONS_FILE_PATH = "src/weapons.txt";
+    final static String WEAPONS_FILE_PATH = "CSC-331-Group-Project-master/weapons.txt";
 
-    public static Weapons[] loadWeapons() throws Exception {
-        File file = new File(WEAPONS_FILE_PATH);
+    // given the file path, will read the list-of-weapons file and stores each weapon object in an array
+    public static Weapons[] loadWeapons() throws Exception{
+        File file = new File("src/weapons.txt");
         if (!file.exists()) {
             file = new File("CSC-331-Group-Project-master/weapons.txt");
         }
@@ -204,27 +201,37 @@ class Generate {
             };
         }
 
-        Scanner inFile = new Scanner(file);
+        Scanner inFile = new Scanner(new File(WEAPONS_FILE_PATH));
 
+        // count how many lines are in the file
         int lineCount = 0;
         while (inFile.hasNextLine()) {
             lineCount++;
+            //System.out.println(lineCount);
             inFile.nextLine();
         }
         inFile.close();
 
+        // use the line count / lines per weapon to get the size to make our weapon list
         Weapons[] weaponList = new Weapons[lineCount / LINES_PER_WEAPON];
+
+        // reset the scanner back to the top of the file
         inFile = new Scanner(file);
 
+        // line by line, store the attributes of the weapons,
+        //  create weapon object from attributes, then add to weapon list
         for (int i = 0; i < (lineCount / LINES_PER_WEAPON); i++) {
+            // Read 6 consecutive lines in our exact strict order
             String id = inFile.nextLine().trim();
             String name = inFile.nextLine().trim();
 
+            // Convert text lines into numbers
             int minDamage = Integer.parseInt(inFile.nextLine().trim());
             int maxDamage = Integer.parseInt(inFile.nextLine().trim());
             double accuracy = Double.parseDouble(inFile.nextLine().trim());
             double critChance = Double.parseDouble(inFile.nextLine().trim());
 
+            // Create the object and store it in our weapon list
             Weapons weapon = new Weapons(id, name, minDamage, maxDamage, accuracy, critChance);
             weaponList[i] = weapon;
         }
@@ -232,4 +239,5 @@ class Generate {
 
         return weaponList;
     }
+
 }
