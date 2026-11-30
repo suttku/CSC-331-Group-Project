@@ -39,7 +39,7 @@ class Potions extends InvObjects {
     private final String HEALTH_ID = "health";
     private final String SHIELD_ID = "shield";
     private final int HEALING_AMOUNT = 20;
-    private final float DAMAGE_REDUCTION = 2;
+    private final float DAMAGE_REDUCTION = 0.5f;
     private final int DURATION = 3;
 
 
