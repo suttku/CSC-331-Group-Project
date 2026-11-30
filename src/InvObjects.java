@@ -201,8 +201,7 @@ class Generate {
             };
         }
 
-        Scanner inFile = new Scanner(new File(WEAPONS_FILE_PATH));
-
+        Scanner inFile = new Scanner(file);
         // count how many lines are in the file
         int lineCount = 0;
         while (inFile.hasNextLine()) {
