@@ -94,6 +94,8 @@ public class mapGenerator {
                 //if the selected cell does not equal 0
                 if (!map[r][c].equals("0 ")) {
 
+                    //sets boolean to false for default
+                    boolean addedAny = false;
                     //if the cell up one and to the left 1 is 0
                     if (c > 0 && map[r + 1][c - 1].equals("0 ")) {
 
@@ -102,6 +104,9 @@ public class mapGenerator {
 
                             //populates the cell up one, left one to a random room
                             map[r + 1][c - 1] = randRoom();
+
+                            //sets boolean addedAny to true if a room was generated
+                            addedAny = true;
                         }
                     }
 
@@ -113,6 +118,9 @@ public class mapGenerator {
 
                             //populates cell up one to a random room
                             map[r + 1][c] = randRoom();
+
+                            //sets addedAny to true is a random room was generated
+                            addedAny = true;
                         }
                     }
 
@@ -124,12 +132,36 @@ public class mapGenerator {
 
                             //sets cell, up one, right one to a random room
                             map[r + 1][c + 1] = randRoom();
+
+                            //sets addedAny to true if a random room was generated
+                            addedAny = true;
+                        }
+                    }
+
+                    /*
+                    designed as a fail-safe so that if no rooms were generated, it forces a room to generate
+                     */
+                    //If addedAny is false
+                    if (!addedAny) {
+                        //if col directly above the current cell is "0 "
+                        if (map[r+1][c].equals("0 ")) {
+                            //sets room directly above it to a random room
+                            map[r+1][c] = randRoom();
+                        }
+                        //if col is right of the beginning of the row and up one and to the left is "0 "
+                        else if (c > 0 && map[r + 1][c - 1].equals("0 ")) {
+                            //sets room up and left one to a random room
+                            map[r+1][c-1] = randRoom();
+                        }
+                        //if col is left of the end of the row and up one and to the right is "0 "
+                        else if (c < mapWidth - 1 && map[r + 1][c + 1].equals("0 ")) {
+                            //sets room up one right one to a random room
+                            map[r+1][c+1] = randRoom();
                         }
                     }
                 }
             }
         }
-
     }
 
     //method for calling everything from the map creation to the map progression
