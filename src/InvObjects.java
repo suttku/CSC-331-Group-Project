@@ -39,7 +39,7 @@ class Potions extends InvObjects {
     private final String HEALTH_ID = "health";
     private final String SHIELD_ID = "shield";
     private final int HEALING_AMOUNT = 20;
-    private final float DAMAGE_REDUCTION = 2;
+    private final float DAMAGE_REDUCTION = 0.5f;
     private final int DURATION = 3;
 
 
@@ -188,6 +188,14 @@ class Generate {
     // File path for the weapons file
     final static String WEAPONS_FILE_PATH = "weapons.txt";
 
+    // List of adjectives to flavor weapon names
+    final static String[] weaponAdjcectives = {"SUPER ULTRA MEGA", "Heavy", "Light", "Small", "Large", "Dull",
+            "Sharp", "Legendary"};
+
+    static Random rand = new Random();
+
+
+
     // given the file path, will read the list-of-weapons file and stores each weapon object in an array
     public static Weapons[] loadWeapons() throws Exception{
         Scanner inFile = new Scanner(new File(WEAPONS_FILE_PATH));
@@ -211,7 +219,11 @@ class Generate {
         for (int i = 0; i < (lineCount / LINES_PER_WEAPON); i++) {
             // Read 6 consecutive lines in our exact strict order
             String id = inFile.nextLine().trim();
-            String name = inFile.nextLine().trim();
+            String ogName = inFile.nextLine().trim();
+
+            //replace ADJ with a random adjective
+            String name = ogName.replace("ADJ",
+                    weaponAdjcectives[rand.nextInt(0,weaponAdjcectives.length +1 )]);
 
             // Convert text lines into numbers
             int minDamage = Integer.parseInt(inFile.nextLine().trim());
