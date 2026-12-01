@@ -196,45 +196,51 @@ class Generate {
         }
         if (!file.exists()) {
             System.out.println("weapons.txt not found (checked src/weapons.txt and weapons.txt). Using fallback weapon.");
-            return new Weapons[]{
-                    new Weapons("sword", "AJD Sword", 8, 10, 0.9, 0.1)
-            };
+
+            //create a fallback weapon
+            Weapons fallback = new Weapons("sword", "AJD Sword", 8, 10, 0.9, 0.1);
+
+            Weapons[] weaponList = {fallback};
+        
         }
 
-        Scanner inFile = new Scanner(file);
-        // count how many lines are in the file
-        int lineCount = 0;
-        while (inFile.hasNextLine()) {
-            lineCount++;
-            //System.out.println(lineCount);
-            inFile.nextLine();
+        //else, if the file DOES exist:
+        else{
+            Scanner inFile = new Scanner(file);
+            // count how many lines are in the file
+            int lineCount = 0;
+            while (inFile.hasNextLine()) {
+                lineCount++;
+                //System.out.println(lineCount);
+                inFile.nextLine();
+            }
+            inFile.close();
+    
+            // use the line count / lines per weapon to get the size to make our weapon list
+            Weapons[] weaponList = new Weapons[lineCount / LINES_PER_WEAPON];
+    
+            // reset the scanner back to the top of the file
+            inFile = new Scanner(file);
+    
+            // line by line, store the attributes of the weapons,
+            //  create weapon object from attributes, then add to weapon list
+            for (int i = 0; i < (lineCount / LINES_PER_WEAPON); i++) {
+                // Read 6 consecutive lines in our exact strict order
+                String id = inFile.nextLine().trim();
+                String name = inFile.nextLine().trim();
+    
+                // Convert text lines into numbers
+                int minDamage = Integer.parseInt(inFile.nextLine().trim());
+                int maxDamage = Integer.parseInt(inFile.nextLine().trim());
+                double accuracy = Double.parseDouble(inFile.nextLine().trim());
+                double critChance = Double.parseDouble(inFile.nextLine().trim());
+    
+                // Create the object and store it in our weapon list
+                Weapons weapon = new Weapons(id, name, minDamage, maxDamage, accuracy, critChance);
+                weaponList[i] = weapon;
+            }
+            inFile.close();
         }
-        inFile.close();
-
-        // use the line count / lines per weapon to get the size to make our weapon list
-        Weapons[] weaponList = new Weapons[lineCount / LINES_PER_WEAPON];
-
-        // reset the scanner back to the top of the file
-        inFile = new Scanner(file);
-
-        // line by line, store the attributes of the weapons,
-        //  create weapon object from attributes, then add to weapon list
-        for (int i = 0; i < (lineCount / LINES_PER_WEAPON); i++) {
-            // Read 6 consecutive lines in our exact strict order
-            String id = inFile.nextLine().trim();
-            String name = inFile.nextLine().trim();
-
-            // Convert text lines into numbers
-            int minDamage = Integer.parseInt(inFile.nextLine().trim());
-            int maxDamage = Integer.parseInt(inFile.nextLine().trim());
-            double accuracy = Double.parseDouble(inFile.nextLine().trim());
-            double critChance = Double.parseDouble(inFile.nextLine().trim());
-
-            // Create the object and store it in our weapon list
-            Weapons weapon = new Weapons(id, name, minDamage, maxDamage, accuracy, critChance);
-            weaponList[i] = weapon;
-        }
-        inFile.close();
 
         return weaponList;
     }
